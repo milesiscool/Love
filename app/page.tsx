@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { JourneyExperience } from '@/components/journey-experience';
 import { FloatingHearts } from '@/components/floating-hearts';
@@ -18,7 +19,15 @@ export default async function HomePage() {
             <h1 className="font-display text-3xl sm:text-4xl">Camryn + Miles Forever</h1>
             <p className="mt-1 text-sm text-muted">A cozy little corner of our journey, one second at a time.</p>
           </div>
-          <ThemeToggle />
+          <div className="flex items-center gap-2">
+            <Link
+              href="/gallery"
+              className="inline-flex items-center gap-1 rounded-full border border-border bg-card/75 px-4 py-2 text-sm text-muted shadow-[0_10px_24px_rgba(94,38,56,0.16)] transition hover:text-ink"
+            >
+              📷 Our Photos
+            </Link>
+            <ThemeToggle />
+          </div>
         </header>
 
         <JourneyExperience state={state} />
