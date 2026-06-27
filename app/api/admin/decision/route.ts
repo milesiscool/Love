@@ -28,12 +28,10 @@ export async function POST(request: Request) {
   }
 
   try {
+    // The relationship state is locked in version control (lib/relationship-config.ts),
+    // so setDecision always reports that it cannot be changed at runtime.
     const result = await setDecision(status, override, resetClock, action);
-    if (!result.ok) {
-      return NextResponse.json({ error: result.reason }, { status: 409 });
-    }
-
-    return NextResponse.json({ state: result.state }, { status: 200 });
+    return NextResponse.json({ error: result.reason }, { status: 423 });
   } catch (error) {
     return NextResponse.json(
       { error: 'Failed to set decision', details: error instanceof Error ? error.message : 'Unknown error' },

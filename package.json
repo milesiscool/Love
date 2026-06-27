@@ -7,20 +7,10 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "typecheck": "tsc --noEmit",
-    "backup:export": "node scripts/export-backup.mjs",
-    "vercel:whoami": "vercel whoami",
-    "vercel:link": "vercel link --project love --yes",
-    "env:pull:dev": "vercel env pull .env.local",
-    "env:pull:preview": "vercel env pull .env.preview --environment=preview",
-    "env:pull:prod": "vercel env pull .env.production.local --environment=production",
-    "supabase:version": "npx supabase --version",
-    "supabase:login": "npx supabase login",
-    "supabase:projects": "npx supabase projects list",
-    "supabase:link:prod": "npx supabase link --project-ref ommasbmwgppnjkagzsvz"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.49.1",
+    "@vercel/blob": "^2.5.0",
     "clsx": "^2.1.1",
     "next": "14.2.25",
     "react": "18.3.1",

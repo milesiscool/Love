@@ -1,3 +1,24 @@
+-- =============================================================================
+-- DEPRECATED / ARCHIVED — 2026-06-26
+-- =============================================================================
+-- This schema is no longer used. The app previously stored its state in a
+-- Supabase Postgres database described below. On 2026-06-26 that database was
+-- decommissioned and the state was moved into version control at
+-- lib/relationship-config.ts so it can never be lost, paused, or changed by
+-- accident.
+--
+-- Preserved for safekeeping, the original values read out of the live database
+-- before it was removed:
+--
+--   status:                 YES
+--   met_at_utc (ORIGINAL):  2026-02-26T20:45:00.000Z   <-- the original date
+--   decided_at_utc:         2026-02-26T20:45:00.000Z
+--   anniversary_start_utc:  2026-02-26T20:45:00.000Z
+--   last DB update:         2026-05-20T17:51:06.070Z
+--
+-- The SQL below is kept only as a historical record of the old structure.
+-- =============================================================================
+
 begin;
 
 create table if not exists relationship_state (
