@@ -51,6 +51,10 @@ change is a visible commit in git history — that is the backup.
 
 See `docs/deployment.md`.
 
+## Integrations workflow
+
+See `docs/integrations.md`.
+
 ## Setup checklist
 
 See `docs/setup-checklist.md`.
