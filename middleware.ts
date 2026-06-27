@@ -53,6 +53,7 @@ export async function middleware(request: NextRequest) {
     pathname === '/manifest.webmanifest' ||
     pathname.startsWith('/_next') ||
     pathname.startsWith('/icon') ||
+    pathname.startsWith('/apple-icon') ||
     pathname.startsWith('/favicon') ||
     pathname === '/sw.js';
 

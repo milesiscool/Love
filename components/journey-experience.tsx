@@ -54,6 +54,17 @@ export function JourneyExperience({ state }: Props) {
     return { local: updated.toLocaleString(), utc: updated.toUTCString() };
   }, [liveState.updated_at_utc]);
 
+  // Anchor the weekly keepsake grid to the same date the live clock counts from.
+  const gridAnchor = useMemo(() => {
+    if (liveState.status === 'NO') {
+      return null;
+    }
+    if (liveState.status === 'YES') {
+      return liveState.anniversary_start_utc ?? liveState.met_at_utc;
+    }
+    return liveState.met_at_utc;
+  }, [liveState.status, liveState.anniversary_start_utc, liveState.met_at_utc]);
+
   return (
     <section className="space-y-5">
       <div className="flex flex-wrap items-center gap-2">
@@ -66,7 +77,7 @@ export function JourneyExperience({ state }: Props) {
       </div>
 
       <LiveCounter state={liveState} />
-      <LifeGrid />
+      <LifeGrid anchorIso={gridAnchor} />
 
       <section className="relative overflow-hidden rounded-[2rem] border border-border/80 bg-card/70 p-6 shadow-[0_28px_52px_rgba(98,44,68,0.2)] backdrop-blur-xl">
         <div className="absolute -left-10 -top-10 h-24 w-24 rounded-full bg-accent/16 blur-2xl" />
