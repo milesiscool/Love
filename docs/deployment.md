@@ -3,7 +3,7 @@
 ## Vercel (primary)
 
 1. Import this repo into Vercel.
-2. Set all environment variables from `.env.example`.
+2. Set the environment variables listed in the README.
 3. Enable production deployments from `main`.
 4. Confirm `GET /login` and `GET /admin/login` load.
 

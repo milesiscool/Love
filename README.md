@@ -1,6 +1,6 @@
 # Love Timeline
 
-Private, minimalist relationship tracker with a forever counter. Built as a Next.js PWA for iOS home-screen use, with Vercel primary hosting and Cloudflare Pages backup.
+Private, minimalist relationship tracker with a forever counter. Built as a Next.js PWA for iOS home-screen use, hosted on Vercel.
 
 ## Stack
 
@@ -16,11 +16,10 @@ Private, minimalist relationship tracker with a forever counter. Built as a Next
 
 ## Local setup
 
-1. Copy `.env.example` to `.env`.
-2. Fill in all required env values.
-3. Set the relationship state in `lib/relationship-config.ts`.
-4. Update `lib/milestones.ts` with your milestones.
-5. Install and run:
+1. Create a `.env` file with the env vars listed below.
+2. Set the relationship state in `lib/relationship-config.ts`.
+3. Update `lib/milestones.ts` with your milestones.
+4. Install and run:
 
 ```bash
 npm install
@@ -33,28 +32,24 @@ npm run dev
 - `VIEWER_COOKIE_SECRET`
 - `ADMIN_PASSWORD`
 - `ADMIN_COOKIE_SECRET`
-- `NEXT_PUBLIC_SITE_URL` (recommended for production)
+- `BLOB_READ_WRITE_TOKEN` (photo gallery; set automatically when a Vercel Blob store is connected)
 
 ## Routes
 
 - `GET /` viewer timeline (password protected)
+- `GET /gallery` photo gallery (Vercel Blob)
 - `GET /admin` admin dashboard (separate admin login)
 - `POST /api/admin/decision` **locked** — state is set in `lib/relationship-config.ts` and redeployed, not from a live button
 - `GET /api/state` normalized state + milestones
 
 ## Changing the relationship state
 
-Edit [`lib/relationship-config.ts`](lib/relationship-config.ts) and redeploy. Every
-change is a visible commit in git history — that is the backup.
+Edit [`lib/relationship-config.ts`](lib/relationship-config.ts) and push to `main`;
+Vercel redeploys automatically. Every change is a visible commit in git history —
+that is the backup.
+
+Setting `ended_at_utc` stops the clock and the weeks grid at that moment.
 
 ## Deployment
 
-See `docs/deployment.md`.
-
-## Integrations workflow
-
-See `docs/integrations.md`.
-
-## Setup checklist
-
-See `docs/setup-checklist.md`.
+See [`docs/deployment.md`](docs/deployment.md).
