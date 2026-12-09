@@ -24,13 +24,17 @@ const units: UnitDef[] = [
   { key: 'milliseconds', label: 'Milliseconds', pad: 3 }
 ];
 
-function useNow(tickMs = 40) {
-  const [now, setNow] = useState(() => new Date());
+function useNow(tickMs = 40, frozenAt?: string | null) {
+  const [now, setNow] = useState(() => (frozenAt ? new Date(frozenAt) : new Date()));
 
   useEffect(() => {
+    if (frozenAt) {
+      setNow(new Date(frozenAt));
+      return;
+    }
     const id = setInterval(() => setNow(new Date()), tickMs);
     return () => clearInterval(id);
-  }, [tickMs]);
+  }, [tickMs, frozenAt]);
 
   return now;
 }
@@ -57,7 +61,8 @@ function DigitalUnit({ unit, value, index }: { unit: UnitDef; value: number; ind
 }
 
 export function LiveCounter({ state }: Props) {
-  const now = useNow(40);
+  const endedAt = state.ended_at_utc ?? null;
+  const now = useNow(40, endedAt);
 
   const mode = state.status;
   const baseTime = mode === 'YES' ? state.anniversary_start_utc ?? state.met_at_utc : state.met_at_utc;
@@ -87,7 +92,11 @@ export function LiveCounter({ state }: Props) {
       <header className="relative">
         <p className="text-sm uppercase tracking-[0.2em] text-muted">{mode === 'YES' ? 'Together for' : 'Since we met'}</p>
         <h2 className="font-display mt-2 text-4xl sm:text-5xl">Our Clock</h2>
-        <p className="mt-2 text-sm text-muted">Digital live time from {new Date(baseTime).toLocaleString()}.</p>
+        <p className="mt-2 text-sm text-muted">
+          {endedAt
+            ? `From ${new Date(baseTime).toLocaleString()} to ${new Date(endedAt).toLocaleString()}.`
+            : `Digital live time from ${new Date(baseTime).toLocaleString()}.`}
+        </p>
         {mode === 'PENDING' ? (
           <p className="mt-2 text-sm text-accent">Waiting for your yes/no milestone while the clock keeps counting.</p>
         ) : null}

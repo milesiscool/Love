@@ -17,12 +17,17 @@ function formatShortDate(d: Date): string {
 }
 
 export function LifeGrid({ state }: Props) {
-  const [now, setNow] = useState(() => new Date());
+  const endedAt = state.ended_at_utc ?? null;
+  const [now, setNow] = useState(() => (endedAt ? new Date(endedAt) : new Date()));
 
   useEffect(() => {
+    if (endedAt) {
+      setNow(new Date(endedAt));
+      return;
+    }
     const id = setInterval(() => setNow(new Date()), 60_000);
     return () => clearInterval(id);
-  }, []);
+  }, [endedAt]);
 
   const baseTime =
     state.status === 'YES'
