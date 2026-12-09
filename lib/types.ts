@@ -7,6 +7,8 @@ export type RelationshipState = {
   decided_at_utc: string | null;
   anniversary_start_utc: string | null;
   updated_at_utc: string;
+  /** When set, the clock stops counting at this moment. */
+  ended_at_utc?: string | null;
 };
 
 export type Milestone = {

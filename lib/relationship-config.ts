@@ -27,5 +27,7 @@ export const relationshipState: RelationshipState = {
   met_at_utc: '2026-02-26T20:45:00.000Z',
   decided_at_utc: '2026-02-26T20:45:00.000Z',
   anniversary_start_utc: '2026-02-26T20:45:00.000Z',
-  updated_at_utc: '2026-05-20T17:51:06.070Z'
+  updated_at_utc: '2026-12-09T00:00:00.000Z',
+  // Ended Nov 10, 2026 at 10:00 PM Eastern (EST). The clock is frozen here.
+  ended_at_utc: '2026-11-11T03:00:00.000Z'
 };
